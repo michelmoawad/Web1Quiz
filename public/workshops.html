@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Workshops — Campus Media Lab</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="brand-tag">Campus Media Lab • Student Portal</span>
+        <h1>Workshop Seat Reservation</h1>
+      </div>
+      <div class="user-controls">
+        <span id="current-user-badge" class="user-pill">Signed in</span>
+        <button type="button" id="refresh-btn" class="btn-secondary">Refresh</button>
+        <button type="button" id="logout-btn" class="btn-ghost">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="stats-bar" aria-label="Workshop summary">
+      <div class="stat-card">
+        <span class="stat-label">Total Workshops</span>
+        <strong id="stat-total" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Open Workshops</span>
+        <strong id="stat-open" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Remaining Seats</span>
+        <strong id="stat-seats" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <div class="grid-layout">
+      <section class="panel" aria-labelledby="workshops-heading">
+        <div class="panel-header">
+          <h2 id="workshops-heading">All Workshops</h2>
+          <span class="hint">Click any workshop to inspect room &amp; availability</span>
+        </div>
+        <div id="workshop-list" class="workshop-grid"></div>
+      </section>
+
+      <aside class="panel sticky-panel" aria-labelledby="booking-heading">
+        <h2 id="booking-heading">Selected Workshop</h2>
+
+        <div id="empty-selection" class="empty-state">
+          <p>Select a workshop on the left to view its room and current seat count.</p>
+        </div>
+
+        <div id="selected-details" class="details-box" hidden>
+          <div class="detail-header">
+            <h3 id="detail-title"></h3>
+            <span id="detail-status" class="status-badge"></span>
+          </div>
+
+          <dl class="meta-list">
+            <div>
+              <dt>Room</dt>
+              <dd id="detail-room"></dd>
+            </div>
+            <div>
+              <dt>Available Seats</dt>
+              <dd id="detail-seats"></dd>
+            </div>
+            <div>
+              <dt>Total Capacity</dt>
+              <dd id="detail-capacity"></dd>
+            </div>
+          </dl>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="detail-progress" class="progress-fill"></div>
+          </div>
+
+          <form id="booking-form" class="stack-form">
+            <div class="field-group">
+              <label for="student-name">Student Name</label>
+              <input
+                type="text"
+                id="student-name"
+                name="studentName"
+                placeholder="Enter your name to reserve 1 seat"
+                autocomplete="off"
+              />
+            </div>
+            <button type="submit" id="book-btn" class="btn-primary full-width">
+              Reserve One Seat
+            </button>
+          </form>
+        </div>
+
+        <div id="feedback-box" class="alert" role="status" aria-live="polite" hidden></div>
+
+        <div id="receipt-card" class="receipt-card" hidden>
+          <div class="receipt-title">Confirmed Reservation</div>
+          <p><strong>Reference:</strong> <code id="receipt-ref"></code></p>
+          <p><strong>Student:</strong> <span id="receipt-student"></span></p>
+          <p><strong>Workshop:</strong> <span id="receipt-workshop"></span></p>
+          <p><strong>Updated Availability:</strong> <span id="receipt-remaining"></span></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

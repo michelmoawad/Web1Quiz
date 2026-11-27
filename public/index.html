@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Campus Media Lab</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="auth-body">
+  <main class="login-wrapper">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="brand-pill">Campus Media Lab</div>
+      <h1 id="login-title">Workshop Portal Sign In</h1>
+      <p class="subtitle">Log in as a student to reserve a seat, or as admin to view reservations.</p>
+
+      <form id="login-form" class="stack-form" novalidate>
+        <div class="field-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter username"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" id="login-btn" class="btn-primary full-width">Login</button>
+      </form>
+
+      <div id="login-error" class="alert alert-error" role="alert" hidden></div>
+
+      <div class="demo-accounts">
+        <div><strong>Student accounts:</strong> <code>maya / 1234</code>, <code>sam / 1234</code>, <code>student / pass123</code></div>
+        <div><strong>Admin account:</strong> <code>admin / admin123</code></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/login.js"></script>
+</body>
+</html>

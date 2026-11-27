@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Campus Media Lab</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="brand-tag admin-tag">Campus Media Lab • Admin Dashboard</span>
+        <h1>Workshop Capacity &amp; Student Reservations</h1>
+      </div>
+      <div class="user-controls">
+        <span id="admin-user-badge" class="user-pill admin-pill">Admin</span>
+        <button type="button" id="admin-refresh-btn" class="btn-secondary">Refresh Data</button>
+        <button type="button" id="admin-logout-btn" class="btn-ghost">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <div id="admin-error" class="alert alert-error" role="alert" hidden></div>
+
+    <section class="stats-bar four-cols" aria-label="Admin overview stats">
+      <div class="stat-card">
+        <span class="stat-label">Total Bookings</span>
+        <strong id="admin-stat-bookings" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Available Seats Left</span>
+        <strong id="admin-stat-available" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Open Workshops</span>
+        <strong id="admin-stat-open" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Full Workshops</span>
+        <strong id="admin-stat-full" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <section class="panel section-gap" aria-labelledby="status-heading">
+      <div class="panel-header">
+        <h2 id="status-heading">Workshop Status (Open vs. Full)</h2>
+        <span class="hint">Click a workshop card to filter the reservation list below</span>
+      </div>
+      <div id="admin-workshop-cards" class="admin-workshop-grid"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="bookings-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="bookings-heading">Student Reservations</h2>
+          <span id="filter-label" class="hint">Showing all workshops</span>
+        </div>
+        <div class="filter-controls">
+          <label for="workshop-filter" class="sr-only">Filter by workshop</label>
+          <select id="workshop-filter" class="select-input">
+            <option value="all">All Workshops</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="no-bookings-msg" class="empty-state" hidden>
+        <p>No student reservations recorded yet for this view.</p>
+      </div>
+
+      <div class="table-wrap" id="bookings-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Booking Ref</th>
+              <th>Student Name</th>
+              <th>Workshop</th>
+              <th>Room</th>
+              <th>Reserved At (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
